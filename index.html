@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gert web | Code</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg-dark: #1e1e1e;
+        --bg-panel: #252526;
+        --accent-blue: #007acc;
+        --accent-green: #2ecc71;
+        --text-main: #d4d4d4;
+        --text-bright: #ffffff;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        margin: 0;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      /* --- Header --- */
+      header {
+        background-color: var(--bg-panel);
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--accent-blue);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--text-bright);
+        letter-spacing: 1px;
+      }
+
+      .logo span {
+        color: var(--accent-blue);
+      }
+
+      nav a {
+        color: var(--text-main);
+        text-decoration: none;
+        margin-left: 25px;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--accent-blue);
+      }
+
+      /* --- Hero Section --- */
+      .hero {
+        text-align: center;
+        padding: 120px 20px;
+        background: linear-gradient(
+            rgba(30, 30, 30, 0.85),
+            rgba(30, 30, 30, 0.85)
+          ),
+          url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        color: var(--text-bright);
+        margin-bottom: 15px;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 650px;
+        margin: 0 auto 35px;
+        opacity: 0.9;
+      }
+
+      /* --- Products Section --- */
+      .container {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: center; /* Центруємо картку, оскільки вона одна */
+      }
+
+      .card {
+        background-color: var(--bg-panel);
+        border-radius: 15px;
+        padding: 40px;
+        max-width: 450px; /* Обмежуємо ширину для красивого вигляду */
+        width: 100%;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: var(--accent-blue);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .card i.main-icon {
+        font-size: 50px;
+        margin-bottom: 25px;
+      }
+
+      .card.code i.main-icon {
+        color: var(--accent-green);
+      }
+
+      .card h2 {
+        color: var(--text-bright);
+        margin: 0 0 15px 0;
+        font-size: 1.8rem;
+      }
+
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 25px 0;
+        flex-grow: 1;
+      }
+
+      .features li {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+      }
+
+      .features li::before {
+        content: "\f058"; /* FontAwesome check-circle */
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        margin-right: 12px;
+        color: var(--accent-green);
+      }
+
+      /* --- Download Buttons --- */
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        text-align: center;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+      }
+
+      .btn-code {
+        background-color: var(--accent-green);
+        color: #000;
+      }
+
+      .btn:hover {
+        opacity: 0.9;
+        filter: brightness(1.1);
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 60px 20px;
+        background-color: #020101;
+        margin-top: 80px;
+        border-top: 1px solid #333;
+      }
+
+      .social-icons i {
+        font-size: 24px;
+        margin: 0 15px;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .social-icons i:hover {
+        color: var(--accent-blue);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Gert<span>web</span></div>
+      <nav>
+        <a href="#products">Продукти</a>
+        <a href="#about">Про мене</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Твій простір для творчості</h1>
+      <p>Професійні інструменти для програмування та розробки.</p>
+    </section>
+
+    <div class="container" id="products">
+      <div class="card code">
+        <i class="fas fa-terminal main-icon"></i>
+        <h2>Gert Code</h2>
+        <p>
+          Інтерпретатор власної мови з графічним рушієм для швидкої розробки.
+        </p>
+        <ul class="features">
+          <li>Вбудована консоль та дебаггер</li>
+          <li>Приклади коду в комплекті</li>
+          <li>Конфігураційні файли</li>
+          <li>Підтримка Python Tkinter</li>
+        </ul>
+        <a href="gert_code_setup.exe" download class="btn btn-code">
+          <i class="fas fa-box-archive"></i>
+          <span>Скачати .exe installer</span>
+        </a>
+      </div>
+    </div>
+
+    <section
+      id="about"
+      style="
+        max-width: 800px;
+        margin: 100px auto;
+        text-align: center;
+        padding: 0 20px;
+      "
+    >
+      <h2 style="color: white; font-size: 2rem">Про екосистему Gert</h2>
+      <p>
+        Програми розроблені з використанням <strong>Python</strong> та
+        <strong>Tkinter</strong> для забезпечення максимальної швидкості та
+        стабільності.
+      </p>
+    </section>
+
+    <footer>
+      <p>"&copy;" 2026 Gert Software. Всі права "захищені".</p>
+      <div class="social-icons"></div>
+    </footer>
+
+    <script>
+      // Скрипт для анімації кнопки при натисканні
+      document.querySelectorAll(".btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          const span = this.querySelector("span");
+          const icon = this.querySelector("i");
+          const originalText = span.innerText;
+          const originalIcon = icon.className;
+
+          span.innerText = "Завантаження...";
+          icon.className = "fas fa-circle-notch fa-spin";
+          this.style.pointerEvents = "none";
+          this.style.opacity = "0.7";
+
+          setTimeout(() => {
+            span.innerText = originalText;
+            icon.className = originalIcon;
+            this.style.pointerEvents = "auto";
+            this.style.opacity = "1";
+          }, 4000);
+        });
+      });
+    </script>
+  </body>
+</html>
